@@ -2,7 +2,7 @@
   "mcpServers": {
     "cloudgate-local": {
       "type": "http",
-      "url": "http://localhost:44301/mcp/workflow"
+      "url": "http://localhost:44301/mcp"
     }
   }
 }
