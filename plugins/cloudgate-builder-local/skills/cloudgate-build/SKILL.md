@@ -1,7 +1,7 @@
 ---
 name: cloudgate-build
 description: >
-  Build and manage Cloudgate APIs and platform resources through the Cloudgate MCP.
+  Build and iterate Cloudgate API, web and mobile-web products through MCP, and manage platform resources.
   Use for Cloudgate workflows, apps, data, operations, app identity,
   support, payments, and tenant administration.
 ---
@@ -70,6 +70,15 @@ workspace tokens cannot expand their scope through the platform catalog.
 If these discovery tools are absent after reconnecting to `/mcp`, the backend still
 needs the platform-catalog release; changing the plugin alone cannot add server tools.
 
+## Product development
+For a new product, app editing, live preview or an app release, begin with
+`get_product_build_model` and read [the product lifecycle](references/product-lifecycle.md).
+Use `list_product_starters` to recommend current templates or App Store examples.
+Mobile means responsive web with a bottom navigation/action bar, not native apps.
+Product tools use isolated cloud Build workspaces; no local checkout or shell is required.
+If the model tool is absent, check `discover_cloudgate_tools(feature="product_development")`.
+If neither is available, this server needs the product-development release.
+
 ## Choose the relevant domain
 Load only the model/reference tools needed for the user's task, then use that domain's
 live tools and schemas. These model tools describe supported operations and constraints.
@@ -113,7 +122,8 @@ only for an explicit request and with the required Masked Endpoints permission.
 4. For a full-graph replacement, validate_workflow_json → update_endpoint. Structured
    node tools already save the draft; do not overwrite it with a stale graph.
 5. publish_endpoint when publication is authorized, using its live confirmation schema.
-6. ui_navigate(/flows/workflows/{endpointId}) so the user lands on the result.
+6. Return the action URL. `ui_navigate` targets an existing Cloudgate agent UI session;
+   it does not open an external browser for Codex or Claude.
 
 ## Prefer a template when one fits
 - list_cookbook_recipes → get_cookbook_recipe → clone_workflow_from_endpoint

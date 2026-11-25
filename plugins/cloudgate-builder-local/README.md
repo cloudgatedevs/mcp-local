@@ -24,6 +24,15 @@ The platform catalog requires the corresponding backend release as well as this
 plugin update. If a failed write reports `mayHaveApplied=true`, inspect its state
 before retrying. File transfers are bounded at 16 MiB; native limits may be lower.
 
+## Product development
+
+Product development starts with `get_product_build_model`: choose an API, web app or
+mobile web app, select a starter, edit an isolated cloud workspace, open a live preview,
+run checks and prepare a release. Mobile uses responsive web with bottom navigation.
+The backend and Build runtime must include the product-development release. Linked app
+identity, existing permissions and release policies remain required. Browser opening
+depends on the client; preview links are the fallback. Browser checks require Playwright/Chromium.
+
 ## Database and identity coverage
 
 The catalog includes key selector creation and restoration, native identity settings,
