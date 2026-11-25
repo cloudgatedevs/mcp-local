@@ -54,6 +54,9 @@ File parameters take `fileName`, `contentType` and `base64`; native uploads that
 read multipart files directly accept `__files`. Uploads/downloads are bounded at
 16 MiB and native limits can be lower. Paginate large reads. Credentials in responses
 are redacted: do not send redaction placeholders back as updated credentials.
+For identity settings and secret selectors, omit unchanged credentials (or send null)
+to preserve them; an explicit empty string clears them. Read current settings and
+preserve unrelated fields. Remote database credential changes retain native rules.
 Use the dedicated API-key tool for one-time key issuance.
 
 For Postman, discover `postman.convert_collection` and `postman.export_collection`.
@@ -61,7 +64,7 @@ Conversion returns a template for `templates.import_templates`; review its warni
 Postman scripts/authentication helpers are not executed during import. Export accepts
 the published controller specs and produces a collection with empty credential variables.
 
-Discovery describes interactive handoffs for MFA and payment checkout. Keep those
+Discovery describes interactive handoffs for MFA, wallet linking and payment checkout. Keep those
 authentication/provider flows intact. Internal agent-job, Build, portal and developer
 workspace tokens cannot expand their scope through the platform catalog.
 If these discovery tools are absent after reconnecting to `/mcp`, the backend still
@@ -117,23 +120,33 @@ only for an explicit request and with the required Masked Endpoints permission.
   (dry_run first). Skip get_workflow_summary when templateEndpointId is returned.
 - Platform templates: list_platform_templates → get_platform_template → import_platform_template.
 
-## SQLite controller databases
-Cloudgate stores controller databases as SQLite files. Workflow **Database nodes** use
-`fileId` (not databaseId). Call `get_database_model` before your first DB mutation.
+## Controller databases
+Call `get_database_model` before database changes. Cloudgate supports SQLite,
+PostgreSQL, MySQL, and SQL Server (remote or Cloudgate-managed). MongoDB is unsupported.
 
-1. `list_databases(project_id)` — see existing databases (id + fileId).
-2. `create_sqlite_database(project_id, name, dry_run=true)` → review → `dry_run=false`.
-   Returns **fileId** — keep it for all later table/SQL/node steps.
-3. Schema (pick one):
-   - `create_database_table(file_id, table_name, columns_json, dry_run)` — **Id is auto-added**
-     if omitted; column JSON example: `[{"name":"Email","type":"TEXT"}]`
-   - `execute_database_sql(file_id, sql, dry_run)` — CREATE TABLE must include
-     `Id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL` explicitly.
-4. `list_database_tables(file_id)` — verify tables before wiring the workflow.
-5. `begin_workflow_edit` → `add_database_workflow_node(file_id=…)` → validate → publish.
+1. Search `list_databases` first, optionally by name and project. Use its **referenceId**:
+   SQLite backing-file ID, or the database ID for remote/managed SQL. Legacy `file_id`
+   parameters and Database node `FileId` both accept this reference.
+2. To create a database, use `create_sqlite_database`, or discover `databases.post`
+   in the platform catalog for the full native creation schema. Types are 0=SQLite,
+   1=PostgreSQL, 2=MySQL, 3=SQL Server. SQL Server `selfHosted=false` provisions a
+   Cloudgate-managed schema. Remote creation registers an existing server/database
+   connection; it does not provision remote infrastructure. Never substitute a new
+   SQLite file for a requested existing database.
+3. Inspect `list_database_tables` and `get_database_table_schema` before writing SQL.
+   `create_database_table` uses the native provider to create columns and an Id key.
+   `execute_database_sql` accepts provider-native SQL; **only SQLite** CREATE TABLE
+   requires `Id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL`. Never send that dialect
+   to PostgreSQL, MySQL or SQL Server. SQL execution requires native workflow read/edit
+   permissions and Agent Edit, including previews. Preview does not execute the SQL
+   or prove connection access; apply authorized writes with `dry_run=false`.
+4. Keep sandbox and production references separate. Re-read the resulting schema.
+   For workflow nodes, begin an edit, add the Database node using referenceId, then
+   validate and publish only when requested.
+5. Backups, imports/exports, connections and table management are discoverable under
+   `databases`; each operation retains its native provider limitations and permissions.
 
-**Shortcut:** `import_platform_template(project_id, "database_crud.json", dry_run)` clones a
-full CRUD API with database + nodes already wired.
+The `database_crud.json` platform template remains a shortcut for a new SQLite CRUD API.
 
 ## Verification
 - Re-read the affected resource and confirm the requested change or result.

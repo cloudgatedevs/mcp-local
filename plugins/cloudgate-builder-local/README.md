@@ -24,6 +24,15 @@ The platform catalog requires the corresponding backend release as well as this
 plugin update. If a failed write reports `mayHaveApplied=true`, inspect its state
 before retrying. File transfers are bounded at 16 MiB; native limits may be lower.
 
+## Database and identity coverage
+
+The catalog includes key selector creation and restoration, native identity settings,
+email configuration, users/roles, and tenant administration. Omitted identity and secret
+selector credentials preserve saved values; explicit empty strings clear them.
+Database creation supports SQLite, managed SQL Server, and PostgreSQL/MySQL/SQL Server
+connection records. SQL uses the selected provider's dialect; MongoDB is unsupported.
+Remote connection creation does not provision remote database infrastructure.
+
 ## Updating from workflow-only access
 
 Refresh the marketplace, update the plugin, and start a new conversation so the client
