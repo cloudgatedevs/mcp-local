@@ -1,7 +1,7 @@
 {
   "name": "cloudgate-builder-local",
-  "version": "1.2.1",
-  "description": "Build and test Cloudgate workflow APIs against http://localhost:44301 using native streamable HTTP and OAuth.",
+  "version": "1.4.0",
+  "description": "Cloudgate tools for apps, workflows, data, support, payments and tenant administration on your local server over HTTP and OAuth.",
   "author": {
     "name": "Cloudgate Dev LLC",
     "email": "dev@cloudgate.dev"
@@ -12,6 +12,10 @@
     "workflow",
     "api-builder",
     "local",
-    "development"
+    "development",
+    "databases",
+    "testing",
+    "observability",
+    "security"
   ]
 }

@@ -3,6 +3,54 @@
 Connects directly to `http://localhost:44301/mcp` using native HTTP and OAuth.
 The connection name is `cloudgate-local`, separate from production's `cloudgate`.
 
+## Full Cloudgate access
+
+This plugin uses `/mcp` to expose all tools implemented by the Cloudgate MCP server:
+workflows and databases; OpenAPI imports and Auto Proxy; test automation and sample
+requests; selectors and code snippets; WebSockets and schedules; metrics and logs;
+identity, API keys and security settings; and API documentation. The platform catalog
+adds web apps/builds/releases/domains, app store, files and worksheets, AI agents,
+support, payments, reports, maintenance, collaboration and tenant administration.
+
+Calls run as your signed-in user in your tenant. Agent Edit, feature permissions,
+subscription checks and log masking still apply. Tool availability does not grant
+additional permissions. MFA enrollment/recovery, provider checkout and local desktop
+actions retain their native interactive flows.
+
+Use `discover_cloudgate_tools` to find feature operations, `get_cloudgate_tool_schema`
+for their input contracts, and `execute_cloudgate_tool` to run them. Writes default
+to validation without execution; apply authorized changes with `dry_run=false`.
+The platform catalog requires the corresponding backend release as well as this
+plugin update. If a failed write reports `mayHaveApplied=true`, inspect its state
+before retrying. File transfers are bounded at 16 MiB; native limits may be lower.
+
+## Product development
+
+Product development starts with `get_product_build_model`: choose an API, web app or
+mobile web app, select a starter, edit an isolated cloud workspace, open a live preview,
+run checks and prepare a release. Mobile uses responsive web with bottom navigation.
+The backend and Build runtime must include the product-development release. Linked app
+identity, existing permissions and release policies remain required. Browser opening
+depends on the client; preview links are the fallback. Browser checks require Playwright/Chromium.
+
+## Database and identity coverage
+
+The catalog includes key selector creation and restoration, native identity settings,
+email configuration, users/roles, and tenant administration. Omitted identity and secret
+selector credentials preserve saved values; explicit empty strings clear them.
+Database creation supports SQLite, managed SQL Server, and PostgreSQL/MySQL/SQL Server
+connection records. SQL uses the selected provider's dialect; MongoDB is unsupported.
+Remote connection creation does not provision remote database infrastructure.
+
+## Updating from workflow-only access
+
+Refresh the marketplace, update the plugin, and start a new conversation so the client
+reloads its MCP configuration. The installed URL must end in `/mcp`, not
+`/mcp/workflow`. For a manually configured connection, change its URL too. Reconnect
+and complete OAuth sign-in if prompted. Ask to list schedules or inspect metrics to
+check that tools beyond workflows are available. The plugin and connection names
+stay the same.
+
 ## Prerequisites
 
 - A desktop MCP client with native HTTP and OAuth support.
