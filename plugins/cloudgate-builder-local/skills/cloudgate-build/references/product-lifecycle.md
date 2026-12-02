@@ -134,32 +134,37 @@ API keys, workflow bindings and database references before tests or SQL mutation
 
 Use readable app addresses. New products default to `<name>-sandbox` with a numeric
 suffix on collision. Discover `products.create` for an optional `appSlug`; check an
-explicit choice with `apps.check_slug`. Internal UUID project folders are not public
-names. Do not rename an already published URL without rebuilding its login return URL
-and verifying sign-in at the new address; existing links may stop working.
+explicit choice with `apps.check_slug`. Do not rename a published URL without rebuilding
+its login return URL and verifying sign-in; existing links may stop working.
 
-Keep the sandbox app. First materialize a separate source folder using
-`apps.use_template` with empty `importWorkflowKeys` (avoid duplicate backend imports),
-or connect the reviewed Git repository. Create a separate production app using `apps.create` with
-`isProduction: true`, a readable production `appSlug`, and its own `projectPath` and
-`publishPath`. Record both IDs: `product.appId` for sandbox and
-`products.update.productionAppId` for production (discover the live schema first).
-If that field is unavailable on an older server, record the production ID in the
-product brief. Creation reserves an address; it does not make the app live.
+Use **one shared source project**, with separate sandbox and production deployment apps.
+Create the production app using `apps.create` with `isProduction: true` and its own
+readable `appSlug`, but reuse the sandbox app's `projectPath` and `publishPath`.
+Do not copy code into a second folder or create a second starter. For Git, connect the
+same repository and use the tested commit through the designated release branch.
+Record the sandbox ID in `product.appId` and the production ID using
+`products.update.productionAppId` (discover the live schema first). On older servers,
+record the production ID in the product brief. Creating an app reserves its address;
+it does not publish it.
 
-Transfer the reviewed source into the production app's workspace using revision-checked
-file tools, or connect the same Git repository and designated release branch. Keep
-source revisions and lockfiles; do not copy dotenv files, sandbox credentials or
-runtime output. Configure production identity, roles, SDK settings, controller scope,
-workflow releases and separate production database bindings through native tools.
-Do not assume that copying frontend source also creates backend dependencies.
+Prepare and test the sandbox candidate first so the reviewed source is saved to the
+shared project. Start or refresh the production workspace from that source. Compare
+its revision with the tested sandbox revision before preparing production. Existing
+workspaces can be stale: inspect Changes and resolve conflicts without overwriting
+newer edits. After automatic SDK or lockfile updates, compare the final candidate's
+revision again and rerun affected checks if it changed. Never silently promote a
+different revision from the one tested.
 
-Run checks and prepare a release using the production app ID. Release builds inject
-that app's ID, published return URL and `prd` API environment. Inspect package scripts
-and use a production build, not `build:dev`. Review dependency findings and approval
-requirements, explicitly release the candidate, then verify login and CRUD at the
-published production URL. Retain the sandbox version and report both URLs and release
-versions. Never describe an unbuilt app, candidate or approval as live production.
+Release builds use isolated immutable snapshots of the same source and inject the
+target app's ID, published return URL and `sbx` or `prd` API environment. Inspect scripts
+and choose a production build for production, not `build:dev`. Configure production
+identity, roles, controller scope, workflow releases and database bindings separately
+through native tools. Do not copy sandbox credentials or assume shared code means
+shared data. Editing source does not change either live app until explicitly released.
+
+Review dependency findings and approval requirements, release the production candidate,
+and verify login and CRUD at its published URL. Retain the sandbox version and report
+both URLs, release versions and source revisions. Never describe a candidate as live.
 
 ## Prepare and publish
 
