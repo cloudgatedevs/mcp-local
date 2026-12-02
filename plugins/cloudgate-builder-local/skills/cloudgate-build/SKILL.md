@@ -2,7 +2,7 @@
 name: cloudgate-build
 description: >
   Build or edit a Cloudgate workflow-API ("controller") through the Cloudgate MCP
-  (/mcp/workflow, streamable HTTP, OAuth/Bearer auth). Use when the user asks to create a controller,
+  (/mcp, streamable HTTP, OAuth/Bearer auth). Use when the user asks to create a controller,
   add an action, wire workflow nodes, clone a cookbook recipe, or publish
   a Cloudgate API. Mirrors the backend CORE_SYSTEM_PRIMER.
 ---
@@ -17,15 +17,14 @@ use the legacy names internally (e.g. `list_projects`, `create_endpoint`, `proje
 (not definitions).
 
 ## Connection
-- MCP endpoint: the scoped route is best — `…/mcp/workflow` for build/edit work,
-  `…/mcp/data` for databases, `…/mcp/codegen` for read-only node scripting.
+- MCP endpoint: `http://localhost:44301/mcp` (streamable HTTP).
 - Auth header on every call: `Authorization: Bearer {token}` (signed with
   Agent:McpTokenSigningKey; tokens are per-job/4h by default — use a longer-lived
   dev/service token for a standing Claude connection).
 - Tools surface as `mcp__cloudgate-local__*` (workflow) once connected — this local
   plugin names its MCP server `cloudgate-local` in `.mcp.json` to avoid clashing with a
   production `cloudgate` connector. SQLite database tools are on **both** `/mcp/workflow`
-  and `/mcp/data`; this plugin connects `/mcp/workflow` only. The legacy Data Tables
+  and `/mcp/data`; this plugin connects to the unified `/mcp` endpoint. The legacy Data Tables
   feature was retired (replaced by Worksheets) — there are no data-table MCP tools.
 
 ## Mandatory rules (from the primer — do not skip)

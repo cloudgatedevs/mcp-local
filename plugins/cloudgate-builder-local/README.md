@@ -1,6 +1,6 @@
 # Cloudgate Builder (Local)
 
-Connects directly to `http://localhost:44301/mcp/workflow` using native HTTP and OAuth.
+Connects directly to `http://localhost:44301/mcp` using native HTTP and OAuth.
 The connection name is `cloudgate-local`, separate from production's `cloudgate`.
 
 ## Prerequisites
@@ -25,7 +25,7 @@ If using a direct Codex configuration instead of the plugin:
 
 ```toml
 [mcp_servers.cloudgate-local]
-url = "http://localhost:44301/mcp/workflow"
+url = "http://localhost:44301/mcp"
 ```
 
 Then run `codex mcp login cloudgate-local`.

@@ -1,6 +1,6 @@
 # Cloudgate Local Development Plugin
 
-Connects a desktop MCP client directly to `http://localhost:44301/mcp/workflow` using
+Connects a desktop MCP client directly to `http://localhost:44301/mcp` using
 native streamable HTTP and OAuth. Includes the `cloudgate-build` skill.
 
 Install `cloudgate-builder-local` from this marketplace and start a new conversation.
