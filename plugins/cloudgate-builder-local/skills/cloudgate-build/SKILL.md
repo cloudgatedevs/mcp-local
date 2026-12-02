@@ -74,6 +74,8 @@ needs the platform-catalog release; changing the plugin alone cannot add server 
 For a new product, app editing, live preview or an app release, begin with
 `get_product_build_model` and read [the product lifecycle](references/product-lifecycle.md).
 Use `list_product_starters` to recommend current templates or App Store examples.
+For failed readiness, tool errors or empty discovery, follow the recovery section in
+the product lifecycle reference; diagnose and resume the existing app.
 Mobile means responsive web with a bottom navigation/action bar, not native apps.
 Product tools use isolated cloud Build workspaces; no local checkout or shell is required.
 If the model tool is absent, check `discover_cloudgate_tools(feature="product_development")`.

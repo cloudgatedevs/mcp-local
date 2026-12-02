@@ -28,14 +28,60 @@ Do not claim a browser opened unless the host actually opened it.
    recover existing resources and attach them using `products.update`. Do not recopy
    a template over partially created or customized source.
 
+## Recover blockers and continue the same product
+
+Own the diagnosis and recovery. Explain the next user action in ordinary language;
+keep operation names, IDs and correlation IDs in the technical report. A user asking
+to build an app should not have to debug the platform or recreate a saved draft.
+
+- Before starting development, inspect the model with the saved app ID. Read
+  `development.code`, `requiredAction` and `userActionRequired` when available.
+  Older servers return a generic denial: inspect current permissions and app identity
+  instead of assuming every 403 means missing account linking.
+- `code_editor_permission_required`: identify the missing tenant permission and the
+  administrator action. App Admin and tenant Code Editor are separate permissions.
+- `developer_link_required`: first use the authorized start-development operation once.
+  Current servers resolve the authenticated tenant account through the existing Hub
+  identity service and persist its link. A current tenant Admin receives the app Admin
+  role; ordinary users keep their role. Readiness checks themselves do not mutate users.
+  Recheck after starting. If resolution still fails, explain that the app sign-in must be connected to the
+  Cloudgate account used by MCP. Guide the user to the existing app profile's account
+  linking flow. Use a returned or verified destination; never invent a link, mint a
+  linking ticket, set linked-user IDs, or substitute another identity. An Admin role
+  alone does not establish this account link.
+- `app_development_access_denied`: inspect the current app user, role permissions and
+  app state through discovered native operations. Confirm the exact intended user;
+  a name match alone is not identity proof. If the user authorizes promotion, use the
+  existing appropriate role via app user management: read the user, preserve unrelated
+  fields, omit unchanged credentials, dry-run, apply, and read back the role. Do not
+  grant every User developer access or silently promote users merely to pass a test.
+- After recovery, recheck readiness and resume the same product/app. A successful
+  role write is not proof of development access. Preserve unresolved blockers.
+
+If a focused read fails unexpectedly or returns an implausibly empty catalog, obtain
+its equivalent catalog schema and make one equivalent read with absent optional
+arguments omitted. For example, products.model and products.starters accept {}.
+Report a focused-tool/catalog discrepancy as a platform bug; continue through the
+working documented operation when it preserves the same authorization and semantics.
+For writes, inspect resource state first when mayHaveApplied is true, and retain the
+original operation ID and identical payload. Never blindly retry or duplicate apps.
+
+For source errors, inspect current files and bounded logs, make a minimal revision-
+guarded fix and rerun the failing check. Missing runtime capability or a reproducible
+server error requires a platform fix, not weaker authentication or fabricated success.
+If authorized source/deployment access is available, implement and test that fix;
+otherwise retain a concise reproducible report and the precise operator action.
+Distinguish a committed/pushed fix from a deployed and live-verified fix. Continue
+independent authorized work while awaiting a required sign-in or deployment, then
+resume the interrupted check. Report passed, failed and blocked stages separately.
+
 ## Develop and preview
 
 Use `start_app_development` for the app ID, then `get_app_development` until ready.
 Build must be enabled and its runtime image must include product development support.
 Developer access requires an active app account linked to the signed-in Cloudgate
 account, with the existing app developer role and Code Editor permission. Report the
-required account-linking action if preflight fails; do not change identity or grant roles
-to get around it.
+specific recovery action if startup fails; use the recovery section above.
 
 Inspect `list_app_files`, `read_app_file` and `search_app_code` before changing code.
 Read package.json, entry points, routing and SDK setup. Preserve SDK providers, login,
