@@ -1,0 +1,31 @@
+{
+  "name": "cloudgate-builder-local",
+  "version": "1.4.1",
+  "description": "Cloudgate tools for apps, workflows, data, support, payments and tenant administration on your local server over HTTP and OAuth.",
+  "author": {
+    "name": "Cloudgate Dev LLC",
+    "email": "dev@cloudgate.dev"
+  },
+  "keywords": [
+    "cloudgate",
+    "mcp",
+    "workflow",
+    "api-builder",
+    "local",
+    "development",
+    "databases",
+    "testing",
+    "observability",
+    "security"
+  ],
+  "interface": {
+    "displayName": "Cloudgate Builder Local",
+    "shortDescription": "Build Cloudgate API, web and mobile-web products",
+    "developerName": "Cloudgate Dev LLC",
+    "category": "Developer Tools",
+    "websiteURL": "https://cloudgate.dev",
+    "logo": "./assets/cloudgate-logo.png",
+    "composerIcon": "./assets/cloudgate-logo.png"
+  },
+  "skills": "./skills/"
+}
