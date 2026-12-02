@@ -130,6 +130,37 @@ workflow/sample-request tools to exercise backend actions in the intended enviro
 Do not equate an isolated source workspace with an isolated database: inspect sandbox
 API keys, workflow bindings and database references before tests or SQL mutations.
 
+## Sandbox and production versions
+
+Use readable app addresses. New products default to `<name>-sandbox` with a numeric
+suffix on collision. Discover `products.create` for an optional `appSlug`; check an
+explicit choice with `apps.check_slug`. Internal UUID project folders are not public
+names. Do not rename an already published URL without rebuilding its login return URL
+and verifying sign-in at the new address; existing links may stop working.
+
+Keep the sandbox app. First materialize a separate source folder using
+`apps.use_template` with empty `importWorkflowKeys` (avoid duplicate backend imports),
+or connect the reviewed Git repository. Create a separate production app using `apps.create` with
+`isProduction: true`, a readable production `appSlug`, and its own `projectPath` and
+`publishPath`. Record both IDs: `product.appId` for sandbox and
+`products.update.productionAppId` for production (discover the live schema first).
+If that field is unavailable on an older server, record the production ID in the
+product brief. Creation reserves an address; it does not make the app live.
+
+Transfer the reviewed source into the production app's workspace using revision-checked
+file tools, or connect the same Git repository and designated release branch. Keep
+source revisions and lockfiles; do not copy dotenv files, sandbox credentials or
+runtime output. Configure production identity, roles, SDK settings, controller scope,
+workflow releases and separate production database bindings through native tools.
+Do not assume that copying frontend source also creates backend dependencies.
+
+Run checks and prepare a release using the production app ID. Release builds inject
+that app's ID, published return URL and `prd` API environment. Inspect package scripts
+and use a production build, not `build:dev`. Review dependency findings and approval
+requirements, explicitly release the candidate, then verify login and CRUD at the
+published production URL. Retain the sandbox version and report both URLs and release
+versions. Never describe an unbuilt app, candidate or approval as live production.
+
 ## Prepare and publish
 
 1. Use `get_app_changes` and review the exact revision. For Git-connected apps inspect
