@@ -116,6 +116,9 @@ Inspect `list_app_files`, `read_app_file` and `search_app_code` before changing 
 Read package.json, entry points, routing and SDK setup. Preserve SDK providers, login,
 existing routes and user customizations. Use native workflow/database/identity/settings
 tools for backend work; use the app's SDK for platform functionality where it applies.
+Before integrating SDK APIs or widgets, read [Cloudgate npm SDKs](client-sdks.md) and
+the target package's version-matched documentation. It explains the core versus React
+packages, configuration, platform/workflow calls, authentication and widget discovery.
 
 `edit_app_files` accepts an array of `{path,content}`, `{path,base64}` or
 `{path,delete:true}` against an exact source revision. It supports 40 files per batch,

@@ -37,6 +37,15 @@ The backend and Build runtime must include the product-development release. Link
 identity, existing permissions and release policies remain required. Browser opening
 depends on the client; preview links are the fallback. Browser checks require Playwright/Chromium.
 
+## Cloudgate npm SDKs
+
+The skill includes a [practical SDK reference](skills/cloudgate-build/references/client-sdks.md)
+for `@cloudgatedevs/cloudgate-client` (framework-independent API/auth/WebSockets) and
+`@cloudgatedevs/cloudgate-client-react` (native platform APIs, React back office and widgets).
+It covers imports, configuration, authentication, custom UI, version-matched widget
+discovery and verification. SDK choice is independent of template choice. The updated
+backend also returns SDK guidance in `get_product_build_model` for clients without this skill.
+
 ## Database and identity coverage
 
 The catalog includes key selector creation and restoration, native identity settings,

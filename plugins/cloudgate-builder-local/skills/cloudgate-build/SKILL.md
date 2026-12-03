@@ -71,6 +71,11 @@ If these discovery tools are absent after reconnecting to `/mcp`, the backend st
 needs the platform-catalog release; changing the plugin alone cannot add server tools.
 
 ## Product development
+For SDK selection or integration, read [Cloudgate npm SDKs](references/client-sdks.md).
+`@cloudgatedevs/cloudgate-client` provides framework-independent API/auth/WebSockets;
+`@cloudgatedevs/cloudgate-client-react` adds platform APIs, React UI and widgets.
+Use the exact scoped names and the target app's installed version/docs. SDK choice
+is independent of template choice; custom projects need not use the full React shell.
 For a new product, app editing, live preview or an app release, begin with
 `get_product_build_model` and read [the product lifecycle](references/product-lifecycle.md).
 For a new web/mobile app, offer templates as an optional way to build faster,
