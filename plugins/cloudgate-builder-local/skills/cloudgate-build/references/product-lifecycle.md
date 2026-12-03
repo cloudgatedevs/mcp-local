@@ -9,10 +9,28 @@ Do not claim a browser opened unless the host actually opened it.
 1. Use `get_product_build_model` for current capabilities and permissions. Ask whether
    the user wants an API, web app or mobile web app when that choice is not already clear.
    Ask only for missing product decisions: audience, main user journeys and required integrations.
-2. For web/mobile, call `list_product_starters` and recommend a blank starter and relevant
-   examples with their demos, requirements and included features. Mobile uses the same
-   React/Vite pipeline and a bottom navigation/action bar; no native binaries or app-store submission.
-3. Create a stable UUID and call `create_product` with the agreed brief. Reuse the same
+2. For a new web/mobile app, explain: "Cloudgate builds apps from its available templates.
+   We can customize the template you choose for your app. Let me show you the options first."
+   Call `list_product_starters` and present the current templates before asking for a choice.
+   Show each relevant option's name, short description, included features and requirements
+   from the catalog, plus its `demoUrl` as a clickable preview and its `thumbnail` as an
+   image when the host supports it (otherwise link it). Label App Store examples separately
+   and include them only when returned as available. Recommend a fit, but do not select it
+   for the user. Never invent a blank starter, preview URL, screenshot or supported stack.
+   If a filtered search has no matches, retry without the filter to show the available
+   templates. If none are available, explain that creation cannot proceed yet; do not
+   promise a from-scratch app or create one to obtain a preview.
+   If a template has no usable demo or image, say the visual preview is unavailable,
+   show its catalog description and ask whether the user wants to use that template.
+   Wait for an explicit choice before creating app/source resources or starting a Build
+   workspace, even with only one option. The default `starter_id` is not user consent.
+   A general "build an app" request does not choose a template. If the user already chose
+   a presented template in this conversation, use that choice without asking again.
+   For an existing app, resume its saved source without this new-app selection step.
+   Mobile uses the same React/Vite pipeline and a bottom navigation/action bar;
+   no native binaries or app-store submission.
+3. After the user chooses, create a stable UUID and call `create_product` with the agreed
+   brief and the exact selected `starter_id` (not an assumed default). Reuse the same
    ID and input on network retries. `dry_run` checks argument shape/access, not resource
    ownership or a simulated creation. Apply authorized creation with `dry_run=false`.
 4. For App Store starters, discover `products.create`, obtain its schema and use
