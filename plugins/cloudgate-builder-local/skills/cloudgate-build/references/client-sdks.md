@@ -221,4 +221,4 @@ them. Feature flags are product scope, never a replacement for authorization.
 
 Inspect the installed versions first. The lightweight package and updated templates
 may be in source before npm publication; do not claim an unpublished release is installed.
-See [lightweight package source and README](https://github.com/cloudgatedevs/client-react/tree/main/packages/app-sdk).
+See [lightweight package source and README](https://github.com/cloudgatedevs/client-react-app).
