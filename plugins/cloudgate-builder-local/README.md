@@ -27,10 +27,11 @@ before retrying. File transfers are bounded at 16 MiB; native limits may be lowe
 ## Product development
 
 Product development starts with `get_product_build_model`: choose an API, web app or
-mobile web app. New web/mobile apps are built from the available Cloudgate templates.
-The assistant presents their demo links or screenshots and included features, then
-waits for your template choice before creating the app. It customizes that template
-in an isolated cloud workspace, opens a live preview, runs checks and prepares a release.
+mobile web app. Templates are an optional way to build faster; you can also start
+with your own project from scratch. When you are considering templates, the assistant
+presents their demos/screenshots and included features before you choose. An explicit
+from-scratch request goes directly to the custom-project path. Both paths use an
+isolated cloud workspace for editing, live preview, checks and release preparation.
 Mobile uses responsive web with bottom navigation.
 The backend and Build runtime must include the product-development release. Linked app
 identity, existing permissions and release policies remain required. Browser opening

@@ -73,14 +73,14 @@ needs the platform-catalog release; changing the plugin alone cannot add server 
 ## Product development
 For a new product, app editing, live preview or an app release, begin with
 `get_product_build_model` and read [the product lifecycle](references/product-lifecycle.md).
-For a new web/mobile app, explain that Cloudgate can only build from its available
-templates, which can then be customized. Use `list_product_starters` to present the
-current templates with their demo links or screenshots before asking the user to
-choose. Wait for that choice before creating the app or starting development, even
-when only one template is available. A request to "build an app" is not a template
-selection. Reuse a choice already made after presentation in this conversation;
+For a new web/mobile app, offer templates as an optional way to build faster,
+alongside starting a custom project from scratch. Use `list_product_starters` to
+present relevant templates with their demo links or screenshots before asking the
+user to choose a template or start from scratch. Do not silently choose the default
+starter. If the user already requested a from-scratch project, proceed with that
+path without requiring template discovery or selection. Reuse an existing choice;
 resuming an existing app does not require choosing again. See the product lifecycle
-reference for presentation details and missing-preview handling.
+reference for creation paths and missing-preview handling.
 For failed readiness, tool errors or empty discovery, follow the recovery section in
 the product lifecycle reference; diagnose and resume the existing app.
 Mobile means responsive web with a bottom navigation/action bar, not native apps.
