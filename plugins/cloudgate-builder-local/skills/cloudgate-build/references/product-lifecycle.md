@@ -221,3 +221,24 @@ both URLs, release versions and source revisions. Never describe a candidate as 
    does not automatically reverse database changes.
 
 Never report a draft, running check, candidate, or requested approval as a deployed product.
+
+## Three experience types
+
+Choose by the primary audience, then tailor the use case:
+
+| Type | Audience and scope | SDK |
+| --- | --- | --- |
+| Business Workspace (`react-template`) | Staff dashboards, operations, shop/LMS management; a focused back office with optional modules | `@cloudgatedevs/cloudgate-client-react` |
+| Customer App (`customer-app`) | Customers and members; mobile web/PWA, browsing, accounts and app navigation | `@cloudgatedevs/cloudgate-app` |
+| Website (`website`) | Public visitors; portfolios, business pages, events and wedding RSVP | `@cloudgatedevs/cloudgate-app` |
+
+These describe experience types, not ready-made shops, courses or RSVP backends.
+Use cases do not add catalog types. Native iOS/Android binaries are outside this first version.
+The live catalog is authoritative: show only entries it returns. Present audience,
+included features, optional features, requirements and available desktop/mobile previews
+before choosing. A screenshot is not a live demo. Missing previews do not justify creating
+an app. Keep **Start from scratch** alongside these optional shortcuts.
+
+Public visitors to lightweight apps see no Cloudgate bottom bar. Owners navigate to
+`/backoffice`, sign in, and return to the public site with the owner bar. Customer login
+alone does not enable owner tools. Customer App's own mobile navigation is separate.

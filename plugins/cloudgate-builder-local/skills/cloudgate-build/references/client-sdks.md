@@ -2,13 +2,14 @@
 
 Read this when choosing an SDK, integrating Cloudgate into custom source, editing
 SDK-backed pages or composing widgets. Template selection and SDK selection are
-independent: a from-scratch app can use either package without copying a template.
+independent: a from-scratch app can use any appropriate package without copying a template.
 
 ## Choose the package and verify its version
 
 | Package | Purpose | Use when |
 | --- | --- | --- |
 | `@cloudgatedevs/cloudgate-client` | Dependency-free workflow HTTP, hosted IdP auth and WebSocket helpers | Any JavaScript framework, Node.js, or a React app needing only these primitives |
+| `@cloudgatedevs/cloudgate-app` | Native platform APIs and optional owner/AI tools without a fixed UI | Customer apps, PWAs, public websites or custom designs |
 | `@cloudgatedevs/cloudgate-client-react` | Core client dependency/re-exports plus native platform APIs, React back office, widgets, styles and developer tools | The app benefits from shared Cloudgate functionality or UI |
 
 "Cloudgate React" / "cloudgate-react" refers here to the second SDK. Use its exact
@@ -182,3 +183,42 @@ affected UI at desktop/mobile sizes. Re-read the source revision after lockfile 
 Installing an SDK does not create workflows, enable a proxy, grant permissions or
 publish an app. SDK upgrades and server deployments are separate changes; retain the
 normal sandbox, review and release lifecycle.
+
+## Lightweight app integration
+
+`@cloudgatedevs/cloudgate-app` supplies `createCloudgatePlatform`, the native platform
+clients and core re-exports, using the same maintained platform source as the business
+SDK. Its only dependency is `@cloudgatedevs/cloudgate-client`. It has no widget library,
+business shell, router or global theme; React controls are optional peer integrations.
+This is a smaller composition, not just a minified copy of the business UI.
+
+```jsx
+import { createCloudgatePlatform } from '@cloudgatedevs/cloudgate-app';
+import { CloudgateAppProvider, CloudgateOwnerAccess, CloudgateOwnerBar } from '@cloudgatedevs/cloudgate-app/react';
+import '@cloudgatedevs/cloudgate-app/styles.css';
+
+const client = createCloudgatePlatform(config); // verified public app settings
+// Inside the app's own route handling:
+<CloudgateAppProvider client={client}>
+  {isOwnerRoute ? <CloudgateOwnerAccess returnPath="/" /> : <><PublicSite /><CloudgateOwnerBar /></>}
+</CloudgateAppProvider>
+```
+
+Mount the owner entry at `/backoffice`. The hosted login returns there, then redirects
+to the public site after verifying owner grants. Both `backoffice.access` and developer
+or agents access are required. Role names alone are insufficient. Native APIs enforce
+server authorization and linked Cloudgate account access. The owner panel supports
+account linking, the hosted AI builder and agent chat. It loads on demand and does not
+query agents until opened. Ordinary signed-in customers get no owner controls.
+Do not install the business SDK merely to add agents or building to a public site.
+
+The business SDK keeps its widget exports, gallery route, permissions and documentation;
+only the **Widget Library menu option** is removed. `CloudgateBackoffice` accepts a
+`features` map for analytics, logs, payments, people, messaging, media, branding, settings,
+notifications and wallet. Omitted flags preserve existing apps. The new Business
+Workspace template enables a focused subset; add modules only when the product needs
+them. Feature flags are product scope, never a replacement for authorization.
+
+Inspect the installed versions first. The lightweight package and updated templates
+may be in source before npm publication; do not claim an unpublished release is installed.
+See [lightweight package source and README](https://github.com/cloudgatedevs/client-react/tree/main/packages/app-sdk).
