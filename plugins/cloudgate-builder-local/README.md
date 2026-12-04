@@ -3,6 +3,30 @@
 Connects directly to `http://localhost:44301/mcp` using native HTTP and OAuth.
 The connection name is `cloudgate-local`, separate from production's `cloudgate`.
 
+## Skills
+
+The plugin includes ten discoverable skills: one general entry point and nine focused
+workflows. The same focused skills ship in the hosted, local and Claude packages.
+
+| Skill | Purpose |
+| --- | --- |
+| [Cloudgate tools](skills/cloudgate-build/SKILL.md) | Discover capabilities and coordinate work across domains |
+| [Building Apps](skills/cloudgate-build-app/SKILL.md) | Build Cloudgate websites, customer apps and PWAs |
+| [Building APIs](skills/cloudgate-build-api/SKILL.md) | Build Cloudgate controllers and workflow APIs |
+| [Building Agents](skills/cloudgate-build-agents/SKILL.md) | Configure Cloudgate AI agents and their tasks |
+| [Security](skills/cloudgate-security/SKILL.md) | Review and harden Cloudgate access and security |
+| [Audit Logs](skills/cloudgate-audit-logs/SKILL.md) | Investigate Cloudgate activity and entity changes |
+| [Running Tests](skills/cloudgate-run-tests/SKILL.md) | Run app checks and Cloudgate API regression tests |
+| [Monitoring and Alerts](skills/cloudgate-monitoring-alerts/SKILL.md) | Inspect Cloudgate health and configure alerts |
+| [Support](skills/cloudgate-support/SKILL.md) | Investigate tickets and prepare support responses |
+| [Building Tech Docs](skills/cloudgate-tech-docs/SKILL.md) | Write technical guides and Cloudgate API docs |
+
+Use a skill directly by its name or describe the outcome naturally. Skills guide the
+existing MCP tools; they do not grant permissions or install missing server operations.
+The local plugin uses the local server and the hosted plugins keep their hosted connection.
+Refresh/update the plugin after these repository changes are published, then start a new
+conversation so the client loads the expanded skill list.
+
 ## Full Cloudgate access
 
 This plugin uses `/mcp` to expose all tools implemented by the Cloudgate MCP server:

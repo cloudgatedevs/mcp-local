@@ -1,0 +1,4 @@
+interface:
+  display_name: "Building Agents"
+  short_description: "Configure Cloudgate AI agents and their tasks"
+  default_prompt: "Use $cloudgate-build-agents to build an agent for my Cloudgate workflow."

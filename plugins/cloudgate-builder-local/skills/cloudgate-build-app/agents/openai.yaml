@@ -1,0 +1,4 @@
+interface:
+  display_name: "Building Apps"
+  short_description: "Build Cloudgate websites, customer apps and PWAs"
+  default_prompt: "Use $cloudgate-build-app to build or improve my Cloudgate app."

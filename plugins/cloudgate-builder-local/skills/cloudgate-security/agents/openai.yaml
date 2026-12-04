@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security"
+  short_description: "Review and harden Cloudgate access and security"
+  default_prompt: "Use $cloudgate-security to review the security of my Cloudgate setup."

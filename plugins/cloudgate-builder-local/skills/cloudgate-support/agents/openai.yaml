@@ -1,0 +1,4 @@
+interface:
+  display_name: "Support"
+  short_description: "Investigate tickets and prepare support responses"
+  default_prompt: "Use $cloudgate-support to investigate this Cloudgate support ticket."

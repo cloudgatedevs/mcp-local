@@ -2,8 +2,9 @@
 
 Connects a desktop MCP client directly to `http://localhost:44301/mcp` using
 native streamable HTTP and OAuth. Exposes the full Cloudgate MCP tool catalog for
-workflows, apps, data, support, payments, and tenant administration, with the
-`cloudgate-build` skill.
+workflows, apps, data, support, payments, and tenant administration. Ten skills provide
+a general entry point and focused workflows for apps, APIs, agents, security, audit
+logs, testing, monitoring/alerts, support and technical docs.
 
 Install `cloudgate-builder-local` from this marketplace and start a new conversation.
 See `plugins/cloudgate-builder-local/README.md` for the local OAuth prerequisites.

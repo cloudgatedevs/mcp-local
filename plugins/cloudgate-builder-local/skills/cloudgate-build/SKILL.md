@@ -1,9 +1,9 @@
 ---
 name: cloudgate-build
 description: >
-  Build and iterate Cloudgate API, web and mobile-web products through MCP, and manage platform resources.
-  Use for Cloudgate workflows, apps, data, operations, app identity,
-  support, payments, and tenant administration.
+  Discover Cloudgate capabilities and coordinate work spanning multiple platform areas,
+  including data and tenant administration. Use for general Cloudgate guidance or work
+  that does not fit a focused Cloudgate skill.
 ---
 
 # Cloudgate tools
@@ -14,6 +14,26 @@ served at /prod|sbx/{projectPath}/{route}. Terminology: surface these to users a
 use the legacy names internally (e.g. `list_projects`, `create_endpoint`, `project_id`,
 `endpointId`) — keep calling them by those exact names. Action Logs = request logs
 (not definitions).
+
+## Focused skills
+
+Choose the skill matching the requested outcome. For work spanning domains, load only
+those needed for the task; there is no need to read the entire skill library.
+
+| Objective | Skill |
+| --- | --- |
+| Building Apps | [cloudgate-build-app](../cloudgate-build-app/SKILL.md) |
+| Building APIs | [cloudgate-build-api](../cloudgate-build-api/SKILL.md) |
+| Building Agents | [cloudgate-build-agents](../cloudgate-build-agents/SKILL.md) |
+| Security | [cloudgate-security](../cloudgate-security/SKILL.md) |
+| Audit Logs | [cloudgate-audit-logs](../cloudgate-audit-logs/SKILL.md) |
+| Running Tests | [cloudgate-run-tests](../cloudgate-run-tests/SKILL.md) |
+| Monitoring and Alerts | [cloudgate-monitoring-alerts](../cloudgate-monitoring-alerts/SKILL.md) |
+| Support | [cloudgate-support](../cloudgate-support/SKILL.md) |
+| Building Tech Docs | [cloudgate-tech-docs](../cloudgate-tech-docs/SKILL.md) |
+
+Shared catalog discovery and mutation rules are in
+[platform operations](references/platform-operations.md).
 
 ## Connection and scope
 - This plugin connects to `http://localhost:44301/mcp`, which exposes the full Cloudgate MCP tool

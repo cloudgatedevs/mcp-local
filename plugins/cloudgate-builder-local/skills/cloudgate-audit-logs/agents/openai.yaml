@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit Logs"
+  short_description: "Investigate Cloudgate activity and entity changes"
+  default_prompt: "Use $cloudgate-audit-logs to investigate who changed this Cloudgate resource."

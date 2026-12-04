@@ -1,0 +1,4 @@
+interface:
+  display_name: "Building Tech Docs"
+  short_description: "Write technical guides and Cloudgate API docs"
+  default_prompt: "Use $cloudgate-tech-docs to document my Cloudgate app or API."

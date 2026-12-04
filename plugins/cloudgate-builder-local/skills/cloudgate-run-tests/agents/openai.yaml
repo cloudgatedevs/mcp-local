@@ -1,0 +1,4 @@
+interface:
+  display_name: "Running Tests"
+  short_description: "Run app checks and Cloudgate API regression tests"
+  default_prompt: "Use $cloudgate-run-tests to verify my Cloudgate app or API."

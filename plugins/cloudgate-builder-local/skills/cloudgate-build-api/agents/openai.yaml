@@ -1,0 +1,4 @@
+interface:
+  display_name: "Building APIs"
+  short_description: "Build Cloudgate controllers and workflow APIs"
+  default_prompt: "Use $cloudgate-build-api to build or update a Cloudgate API."

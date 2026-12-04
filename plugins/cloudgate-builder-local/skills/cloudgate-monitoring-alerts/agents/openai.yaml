@@ -1,0 +1,4 @@
+interface:
+  display_name: "Monitoring and Alerts"
+  short_description: "Inspect Cloudgate health and configure alerts"
+  default_prompt: "Use $cloudgate-monitoring-alerts to investigate failures or configure an alert."
