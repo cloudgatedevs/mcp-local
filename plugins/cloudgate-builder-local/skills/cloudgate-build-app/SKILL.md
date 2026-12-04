@@ -43,6 +43,9 @@ Use revision-guarded file edits and the lifecycle's retry/recovery rules. Use na
 Cloudgate tools for backend configuration; call real discovered actions from app code.
 For new backend behavior, use [Building APIs](../cloudgate-build-api/SKILL.md).
 
+For app-user OpenID Connect, use [Setting Up App SSO](../cloudgate-setup-sso/SKILL.md).
+Registering an OIDC partner is separate from installing the SDK or enabling owner access.
+
 ## Verify and deliver
 
 Run the relevant dependency/build/type/test checks on the edited revision. Open the

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Setting Up App SSO"
+  short_description: "Configure Cloudgate SSO for browser and server apps"
+  default_prompt: "Use $cloudgate-setup-sso to connect my app to Cloudgate single sign-on."

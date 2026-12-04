@@ -38,3 +38,8 @@ If discovery is unavailable, check the plugin's existing `/mcp` connection and b
 capabilities. A skill cannot install server operations or grant permissions. Report
 the specific missing capability and continue useful permitted work. Distinguish a
 saved draft, queued task, completed check, approved release and live verified result.
+
+SSO has a deliberate one-time issuance response: `sso.create` (confidential apps)
+and `sso.rotate` return the new client secret so the authorized app can be configured.
+Keep it in private server configuration; ordinary reads/updates stay secret-free.
+See [Setting Up App SSO](../../cloudgate-setup-sso/SKILL.md) for the complete flow.

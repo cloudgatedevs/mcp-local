@@ -18,6 +18,7 @@ starts with reads and findings; it does not authorize changing tenant-wide contr
 | Tenant threat defense | `get_under_attack_model`, configuration, blocks and `run_threat_scan` |
 | Controller IP rules | `get_ip_access_model` and the specific controller's rules |
 | Allowed origins | `get_origin_validator_model` and current origin rules |
+| App-user SSO integrations | [Setting Up App SSO](../cloudgate-setup-sso/SKILL.md), discover `sso` |
 | App users and roles | discover `app_identity` and inspect the relevant schemas |
 | Tenant users and roles | discover `tenant_admin` / `security`; these are separate from app identities |
 

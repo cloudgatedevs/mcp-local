@@ -24,6 +24,7 @@ those needed for the task; there is no need to read the entire skill library.
 | --- | --- |
 | Building Apps | [cloudgate-build-app](../cloudgate-build-app/SKILL.md) |
 | Building APIs | [cloudgate-build-api](../cloudgate-build-api/SKILL.md) |
+| Setting Up App SSO | [cloudgate-setup-sso](../cloudgate-setup-sso/SKILL.md) |
 | Building Agents | [cloudgate-build-agents](../cloudgate-build-agents/SKILL.md) |
 | Security | [cloudgate-security](../cloudgate-security/SKILL.md) |
 | Audit Logs | [cloudgate-audit-logs](../cloudgate-audit-logs/SKILL.md) |
@@ -77,7 +78,9 @@ are redacted: do not send redaction placeholders back as updated credentials.
 For identity settings and secret selectors, omit unchanged credentials (or send null)
 to preserve them; an explicit empty string clears them. Read current settings and
 preserve unrelated fields. Remote database credential changes retain native rules.
-Use the dedicated API-key tool for one-time key issuance.
+Use the dedicated API-key tool for one-time key issuance. The SSO catalog also
+returns the new server client secret once on `sso.create` and `sso.rotate`; protect
+that issuance response. SSO reads and updates never return stored secrets.
 
 For Postman, discover `postman.convert_collection` and `postman.export_collection`.
 Conversion returns a template for `templates.import_templates`; review its warnings.

@@ -5,7 +5,7 @@ The connection name is `cloudgate-local`, separate from production's `cloudgate`
 
 ## Skills
 
-The plugin includes ten discoverable skills: one general entry point and nine focused
+The plugin includes eleven discoverable skills: one general entry point and ten focused
 workflows. The same focused skills ship in the hosted, local and Claude packages.
 
 | Skill | Purpose |
@@ -14,6 +14,7 @@ workflows. The same focused skills ship in the hosted, local and Claude packages
 | [Building Apps](skills/cloudgate-build-app/SKILL.md) | Build Cloudgate websites, customer apps and PWAs |
 | [Building APIs](skills/cloudgate-build-api/SKILL.md) | Build Cloudgate controllers and workflow APIs |
 | [Building Agents](skills/cloudgate-build-agents/SKILL.md) | Configure Cloudgate AI agents and their tasks |
+| [Setting Up App SSO](skills/cloudgate-setup-sso/SKILL.md) | Register and configure public or server SSO apps |
 | [Security](skills/cloudgate-security/SKILL.md) | Review and harden Cloudgate access and security |
 | [Audit Logs](skills/cloudgate-audit-logs/SKILL.md) | Investigate Cloudgate activity and entity changes |
 | [Running Tests](skills/cloudgate-run-tests/SKILL.md) | Run app checks and Cloudgate API regression tests |
