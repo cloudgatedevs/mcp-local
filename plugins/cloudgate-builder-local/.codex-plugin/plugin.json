@@ -1,6 +1,6 @@
 {
   "name": "cloudgate-builder-local",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Cloudgate tools for apps, workflows, data, support, payments and tenant administration on your local server over HTTP and OAuth.",
   "author": {
     "name": "Cloudgate Dev LLC",

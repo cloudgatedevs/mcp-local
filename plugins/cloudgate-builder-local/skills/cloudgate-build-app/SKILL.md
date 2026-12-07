@@ -1,6 +1,6 @@
 ---
 name: cloudgate-build-app
-description: Build or change Cloudgate websites, customer apps and mobile web/PWAs, including SDK integration, previews and releases. Use for frontend product work; API-only work belongs to cloudgate-build-api.
+description: Build or change Cloudgate business workspaces, business apps, websites, customer apps and mobile web/PWAs, including SDK integration, previews and releases. Use for frontend product work; API-only work belongs to cloudgate-build-api.
 ---
 
 # Building Apps
@@ -17,9 +17,16 @@ Use `get_product_build_model` for current capabilities and the existing app's re
   Offer **Start from scratch** alongside templates as a way to build faster. Omit
   owner-tool screenshots from the template chooser. Do not invent demos or silently
   select a starter. An explicit from-scratch request already chooses that path.
-- Distinguish Business Workspace (staff/back office), Customer App (customers/mobile
-  web/PWA), and Website (public visitors). The live catalog determines available
-  entries; these types do not imply a ready-made shop, LMS or RSVP backend.
+- Distinguish Business Workspace (internal staff workspace), Business App (customer
+  or operator experience plus a separate management back office), Customer App
+  (mobile web/PWA with lightweight owner tools), and Website (public content).
+  The two business starters form the Business family; retain flat template cards.
+  Distinguish SSO integration examples from product starters. App Store products include domain workflows/data and are distinct from
+  blank starters. Use live catalog availability; never assume a new starter is deployed.
+- Both business types use the business SDK with explicit module flags. Customer and
+  operator sign-in does not grant management, agent or developer access. Keep domain
+  authorization on the server; hiding navigation is not authorization. Preserve the
+  app's existing /admin or /backoffice route and use Tailwind for app styling.
 - Mobile web/PWA is the default mobile target here. A native iOS/Android request
   requires an explicit runtime/distribution decision; do not claim a web build is native.
 

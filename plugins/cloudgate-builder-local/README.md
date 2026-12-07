@@ -127,3 +127,7 @@ For HTTPS development, trust the development certificate rather than disabling T
 
 After updating from the bridge version, verify the installed `.mcp.json` contains
 `type: http` and no `npx` command, then start a new conversation.
+
+Product starters now distinguish Business Workspace, Business App, Customer App and Website.
+The two business starters share the business SDK. SSO integration examples and complete
+App Store products are presented separately; availability comes from the live catalog.

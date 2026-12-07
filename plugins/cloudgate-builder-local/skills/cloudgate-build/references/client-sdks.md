@@ -10,7 +10,7 @@ independent: a from-scratch app can use any appropriate package without copying 
 | --- | --- | --- |
 | `@cloudgatedevs/cloudgate-client` | Dependency-free workflow HTTP, hosted IdP auth and WebSocket helpers | Any JavaScript framework, Node.js, or a React app needing only these primitives |
 | `@cloudgatedevs/cloudgate-app` | Native platform APIs and optional owner/AI tools without a fixed UI | Customer apps, PWAs, public websites or custom designs |
-| `@cloudgatedevs/cloudgate-client-react` | Core client dependency/re-exports plus native platform APIs, React back office, widgets, styles and developer tools | The app benefits from shared Cloudgate functionality or UI |
+| `@cloudgatedevs/cloudgate-client-react` | Core client dependency/re-exports plus native platform APIs, React back office, widgets, styles and developer tools | Business Workspace or Business App needs shared management functionality or UI |
 
 "Cloudgate React" / "cloudgate-react" refers here to the business React SDK. Use its exact
 scoped npm name; the Cloudgate management application's name is not an SDK import.

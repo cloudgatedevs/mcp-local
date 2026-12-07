@@ -98,7 +98,11 @@ For SDK selection or integration, read [Cloudgate npm SDKs](references/client-sd
 `@cloudgatedevs/cloudgate-client` provides framework-independent API/auth/WebSockets;
 `@cloudgatedevs/cloudgate-app` adds platform APIs and optional owner/AI controls without a fixed UI.
 `@cloudgatedevs/cloudgate-client-react` adds the business back office and widgets.
-Template types are Business Workspace, Customer App (mobile web/PWA) and Website;
+Template types are Business Workspace, Business App, Customer App (mobile web/PWA) and Website;
+Business Workspace is internal staff work; Business App combines a customer/operator
+experience with a separate protected management area. Both use the business SDK.
+Workspace and App are the Business family; keep the flat template card layout.
+Distinguish SSO examples from product starters.
 use the live catalog for availability and previews. Lightweight owner tools appear
 only after owner sign-in through `/backoffice`, never for public visitors or ordinary customers.
 Use the exact scoped names and the target app's installed version/docs. SDK choice
